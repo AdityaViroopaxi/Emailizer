@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Emailizer — Email Header Forensics</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Intro -->
+  <div id="intro" class="intro">
+    <div class="intro-inner">
+      <svg width="120" height="120" viewBox="0 0 120 120"><defs>
+        <linearGradient id="gA" x1="0" x2="1"><stop offset="0" stop-color="#58bfff"/><stop offset="1" stop-color="#ffa86b"/></linearGradient>
+      </defs>
+      <rect x="6" y="6" width="108" height="108" rx="16" fill="rgba(255,255,255,0.02)" stroke="url(#gA)" stroke-width="2"></rect>
+      <g transform="translate(30,32)" fill="url(#gA)"><path d="M8 44 L16 28 L40 28 L48 44 Z"></path></g>
+      </svg>
+      <div class="intro-text">
+        <div class="brand">EMAILIZER</div>
+        <div class="tag">Email Header Forensics & Threat Analysis</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- App -->
+  <div id="app" class="app hidden">
+
+    <header class="header">
+      <div class="brand-left">
+        <svg width="90" height="90" viewBox="0 0 120 120"><defs>
+          <linearGradient id="gB" x1="0" x2="1"><stop offset="0" stop-color="#58bfff"/><stop offset="1" stop-color="#ffa86b"/></linearGradient>
+        </defs>
+        <rect x="8" y="8" width="104" height="104" rx="14" fill="transparent" stroke="url(#gB)" stroke-width="2"></rect>
+        <g transform="translate(36,36)" fill="url(#gB)"><path d="M8 44 L16 28 L40 28 L48 44 Z"></path></g>
+        </svg>
+        <div>
+          <div class="app-title">EMAILIZER</div>
+          <div class="app-sub">Email Header Forensics & Threat Analysis</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="themeToggle" class="btn small ghost" title="Toggle light/dark">🌗</button>
+      </div>
+    </header>
+
+    <main class="grid-a">
+
+      <!-- LEFT: Header input + metadata + timeline -->
+      <section class="left-panel panel">
+        <div class="controls-row">
+          <div>
+            <button id="analyzeBtn" class="btn main">Analyze</button>
+            <button id="clearBtn" class="btn ghost">Clear</button>
+          </div>
+          <div id="status" class="status">Ready</div>
+        </div>
+
+        <label class="large-label">Header (paste full raw email header — required)</label>
+        <textarea id="headerInput" class="header-input mono" placeholder="Paste full raw headers (use 'Show original' in Gmail or raw headers from your mail client)"></textarea>
+
+        <div class="meta-block">
+          <h4>Email Metadata</h4>
+          <div id="metaGrid" class="meta-grid">
+            <div class="mrow"><div class="mlabel">From</div><div id="metaFrom" class="mval">—</div></div>
+            <div class="mrow"><div class="mlabel">From domain</div><div id="metaFromDomain" class="mval">—</div></div>
+            <div class="mrow"><div class="mlabel">To</div><div id="metaTo" class="mval">—</div></div>
+            <div class="mrow"><div class="mlabel">Reply-To</div><div id="metaReply" class="mval">—</div></div>
+            <div class="mrow"><div class="mlabel">Return-Path</div><div id="metaReturn" class="mval">—</div></div>
+            <div class="mrow"><div class="mlabel">Subject</div><div id="metaSubject" class="mval">—</div></div>
+            <div class="mrow"><div class="mlabel">Message-ID</div><div id="metaMessageId" class="mval">—</div></div>
+            <div class="mrow"><div class="mlabel">Date</div><div id="metaDate" class="mval">—</div></div>
+            <div class="mrow"><div class="mlabel">Attachments</div><div id="metaAttachments" class="mval">—</div></div>
+          </div>
+        </div>
+
+        <div class="timeline panel-sub">
+          <h4>Threat Timeline</h4>
+          <div id="timelineList" class="timelineList">No timeline available</div>
+        </div>
+
+      </section>
+
+      <!-- RIGHT: Threat overview (vertical) + indicators + hops -->
+      <section class="right-panel panel">
+        <div class="threat-panel">
+          <div class="threat-bar-outer">
+            <div id="threatLevelBar" class="bar-fill low" aria-hidden="true"></div>
+            <div id="threatLabel" class="threat-level-text">LOW</div>
+          </div>
+
+          <div class="indicator-list">
+            <div class="indicator-item"><span class="ind-label">Spoofing</span><div id="indSpoof" class="ind-dot neutral" title="Spoofing indicator"></div></div>
+            <div class="indicator-item"><span class="ind-label">Phishing</span><div id="indPhish" class="ind-dot neutral" title="Phishing indicator"></div></div>
+            <div class="indicator-item"><span class="ind-label">Social Eng.</span><div id="indSocial" class="ind-dot neutral" title="Social engineering indicator"></div></div>
+            <div class="indicator-item"><span class="ind-label">Domain</span><div id="indDomain" class="ind-dot neutral" title="Domain reputation indicator"></div></div>
+            <div class="indicator-item"><span class="ind-label">URL Risk</span><div id="indURL" class="ind-dot neutral" title="URL risk indicator"></div></div>
+          </div>
+        </div>
+
+        <div class="indicators panel-sub">
+          <h4>Indicators</h4>
+          <div id="indicatorsList" class="indicatorsList">—</div>
+        </div>
+
+        <div class="hops panel-sub">
+          <h4>Routing Hops</h4>
+          <div id="hopsList" class="hopsList">No hops yet</div>
+        </div>
+
+      </section>
+
+    </main>
+
+    <footer class="footer">© 2025 Emailizer — Built by Aditya</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
